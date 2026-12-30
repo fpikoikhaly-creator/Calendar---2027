@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সরকারি ছুটির তালিকা ও ইপিআই শিডিউলসহ বর্ষপঞ্জি-২০২৭</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #1f2937;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #c81e1e, #9b1c1c);
+            color: white;
+            text-align: center;
+            padding: 18px 15px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            flex: 1;
+        }
+
+        /* Months Grid View */
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .month-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 5px solid #006a4e;
+        }
+
+        .month-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+
+        .month-card h2 {
+            font-size: 1.25rem;
+            color: #006a4e;
+            margin-bottom: 4px;
+        }
+
+        .month-card .sub {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        /* Calendar View */
+        .calendar-view {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .cal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .back-btn {
+            background: #006a4e;
+            color: white;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .cal-title {
+            text-align: right;
+        }
+
+        .cal-title h2 {
+            font-size: 1.3rem;
+            color: #c81e1e;
+        }
+
+        .cal-title p {
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+
+        .weekdays, .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            gap: 5px;
+        }
+
+        .weekdays div {
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 8px 0;
+            background: #f3f4f6;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .weekdays div.friday {
+            color: #dc2626;
+        }
+
+        .day-cell {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50%;
+            cursor: default;
+            user-select: none;
+        }
+
+        .day-cell.empty {
+            background: transparent;
+        }
+
+        .day-cell.holiday {
+            background-color: #dc2626;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(220, 38, 38, 0.4);
+            transition: transform 0.15s;
+        }
+
+        .day-cell.friday-only {
+            border: 2px solid #dc2626;
+            color: #dc2626;
+            background: #fef2f2;
+            cursor: pointer;
+        }
+
+        .day-cell.epi {
+            background-color: #000080; /* নেভি ব্লু */
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 128, 0.35);
+            transition: transform 0.15s;
+        }
+
+        .day-cell.holiday:active, .day-cell.epi:active {
+            transform: scale(0.92);
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            color: #374151;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot.red { background: #dc2626; }
+        .dot.navy { background: #000080; }
+
+        .hint-text {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 8px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 340px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-top: 5px solid #dc2626;
+        }
+
+        .modal-content h3 {
+            color: #dc2626;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .modal-content p {
+            font-size: 1rem;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 8px 0 15px;
+        }
+
+        .badge.epi-badge {
+            background: #e0e7ff;
+            color: #000080;
+        }
+
+        .close-btn {
+            background: #374151;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            text-align: center;
+            padding: 15px 10px;
+            margin-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.03);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .dev-label {
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .dev-name {
+            color: #000080; /* নেভি ব্লু */
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .dev-phone {
+            color: #dc2626; /* লাল রং */
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>সরকারি ছুটির তালিকা ও ইপিআই শিডিউল-২০২৭</h1>
+        <p>১৪৩৩-৩৪ বঙ্গাব্দ | ১৪৪৮-৪৯ হিজরি | শ্যামনগর, সাতক্ষীরা</p>
+    </header>
+
+    <div class="container">
+        <!-- প্রথম পেজ: মাসের তালিকা -->
+        <div id="monthsView" class="months-grid"></div>
+
+        <!-- দ্বিতীয় পেজ: মাসের ক্যালেন্ডার -->
+        <div id="calendarView" class="calendar-view">
+            <div class="cal-header">
+                <button class="back-btn" onclick="showMonths()">← মাসের তালিকা</button>
+                <div class="cal-title">
+                    <h2 id="calMonthName"></h2>
+                    <p id="calSubName"></p>
+                </div>
+            </div>
+            <div class="weekdays">
+                <div class="friday">শুক্র</div>
+                <div>শনি</div>
+                <div>রবি</div>
+                <div>সোম</div>
+                <div>মঙ্গল</div>
+                <div>বুধ</div>
+                <div>বৃহঃ</div>
+            </div>
+            <div id="daysGrid" class="days-grid"></div>
+            <div class="legend">
+                <div class="legend-item"><span class="dot red"></span> সরকারি ও সাপ্তাহিক ছুটি</div>
+                <div class="legend-item"><span class="dot navy"></span> ইপিআই (EPI) টিকাদান</div>
+            </div>
+            <p class="hint-text">* রঙিন বৃত্তে ক্লিক করলে বিস্তারিত দেখা যাবে।</p>
+        </div>
+    </div>
+
+    <!-- বিস্তারিত পপ-আপ -->
+    <div id="holidayModal" class="modal" onclick="closeModal(event)">
+        <div id="modalCard" class="modal-content" onclick="event.stopPropagation()">
+            <h3 id="modalDate"></h3>
+            <p id="modalTitle" style="font-weight: 700;"></p>
+            <div id="modalType" class="badge"></div>
+            <br>
+            <button class="close-btn" onclick="document.getElementById('holidayModal').style.display='none'">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <!-- ফুট নোট -->
+    <footer>
+        <div class="dev-label">App Developer</div>
+        <div class="dev-name">Musa Haidar</div>
+        <a href="tel:01711330697" class="dev-phone">📞01711330697</a>
+    </footer>
+    <script>
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        const toBn = num => String(num).replace(/\d/g, d => bnDigits[d]);
+
+        const monthsData = [
+            { name: "জানুয়ারি", sub: "পৌষ-মাঘ | রজব-শাবান", days: 31, startDay: 5 },
+            { name: "ফেব্রুয়ারি", sub: "মাঘ-ফাল্গুন | শাবান-রমজান", days: 28, startDay: 1 },
+            { name: "মার্চ", sub: "ফাল্গুন-চৈত্র | রমজান-শাওয়াল", days: 31, startDay: 1 },
+            { name: "এপ্রিল", sub: "চৈত্র-বৈশাখ | শাওয়াল-জিলক্বদ", days: 30, startDay: 4 },
+            { name: "মে", sub: "বৈশাখ-জ্যৈষ্ঠ | জিলক্বদ-জিলহজ্ব", days: 31, startDay: 6 },
+            { name: "জুন", sub: "জ্যৈষ্ঠ-আষাঢ় | জিলহজ্ব-মহররম", days: 30, startDay: 2 },
+            { name: "জুলাই", sub: "আষাঢ়-শ্রাবণ | মহররম-সফর", days: 31, startDay: 4 },
+            { name: "আগস্ট", sub: "শ্রাবণ-ভাদ্র | সফর-রবিঃ আউঃ", days: 31, startDay: 0 },
+            { name: "সেপ্টেম্বর", sub: "ভাদ্র-আশ্বিন | রবিঃ আউঃ-রবিঃ সানি", days: 30, startDay: 3 },
+            { name: "অক্টোবর", sub: "আশ্বিন-কার্তিক | রবিঃ সানি-জমাঃ আউঃ", days: 31, startDay: 5 },
+            { name: "নভেম্বর", sub: "কার্তিক-অগ্রহায়ণ | জমাঃ সানি-রজব", days: 30, startDay: 1 },
+            { name: "ডিসেম্বর", sub: "অগ্রহায়ণ-পৌষ | রজব-শাবান", days: 31, startDay: 3 }
+        ];
+
+        // ২০২৭ সালের সরকারি ছুটির তালিকা
+        const holidays = {
+            "0-24": { title: "শব-ই-বরাত", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "1-21": { title: "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস", type: "সাধারণ ছুটি" },
+            "2-5":  { title: "জুমাতুল বিদা", type: "সাধারণ ছুটি (শুক্রবার)" },
+            "2-7":  { title: "শব-ই-ক্বদর", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "2-8":  { title: "ঈদ-উল-ফিতর (পূর্ববর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "2-9":  { title: "ঈদ-উল-ফিতর (পূর্ববর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "2-10": { title: "ঈদ-উল-ফিতর", type: "সাধারণ ছুটি" },
+            "2-11": { title: "ঈদ-উল-ফিতর (পরবর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "2-12": { title: "ঈদ-উল-ফিতর (পরবর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "2-26": { title: "স্বাধীনতা ও জাতীয় দিবস", type: "সাধারণ ছুটি" },
+            "3-13": { title: "চৈত্র সংক্রান্তি (শুধু রাঙ্গামাটি, খাগড়াছড়ি ও বান্দরবান জেলার জন্য প্রযোজ্য)", type: "আঞ্চলিক / সাধারণ ছুটি" },
+            "3-14": { title: "বাংলা নববর্ষ (পহেলা বৈশাখ)", type: "সাধারণ ছুটি" },
+            "4-1":  { title: "মে দিবস", type: "সাধারণ ছুটি" },
+            "4-15": { title: "ঈদ-উল-আযহা (পূর্ববর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "4-16": { title: "ঈদ-উল-আযহা (পূর্ববর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "4-17": { title: "ঈদ-উল-আযহা", type: "সাধারণ ছুটি" },
+            "4-18": { title: "ঈদ-উল-আযহা (পরবর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "4-19": { title: "ঈদ-উল-আযহা (পরবর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "4-20": { title: "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)", type: "সাধারণ ছুটি" },
+            "5-16": { title: "আশুরা", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "7-5":  { title: "জুলাই গণঅভ্যুত্থান দিবস", type: "সাধারণ ছুটি" },
+            "7-15": { title: "ঈদ-ই-মিলাদুন্নবী (সাঃ)", type: "সাধারণ ছুটি" },
+            "7-25": { title: "শুভ জন্মাষ্টমী", type: "সাধারণ ছুটি" },
+            "9-9":  { title: "দুর্গাপূজা (নবমী)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
+            "9-10": { title: "দুর্গাপূজা (বিজয়া দশমী)", type: "সাধারণ ছুটি" },
+            "10-7": { title: "জাতীয় বিপ্লব ও সংহতি দিবস", type: "সাধারণ ছুটি" },
+            "11-16": { title: "বিজয় দিবস", type: "সাধারণ ছুটি" },
+            "11-25": { title: "যীশু খ্রিস্টের জন্মদিন (বড়দিন)", type: "সাধারণ ছুটি" }
+        };
+
+        // ২০২৭ সালের ইপিআই (EPI) টিকাদান শিডিউল (ছবি থেকে সংগৃহীত)
+        const epiSchedule = {
+            // জানুয়ারি (0)
+            "0-4": "খ/২ (সোমবার)", "0-7": "গ/১ (বৃহস্পতিবার)", "0-11": "গ/২ (সোমবার)", "0-14": "ঘ/১ (বৃহস্পতিবার)",
+            "0-18": "ঘ/২ (সোমবার)", "0-21": "ক/১ (বৃহস্পতিবার)", "0-25": "ক/২ (সোমবার)", "0-28": "খ/১ (বৃহস্পতিবার)",
+            // ফেব্রুয়ারি (1)
+            "1-1": "খ/২ (সোমবার)", "1-4": "গ/১ (বৃহস্পতিবার)", "1-8": "গ/২ (সোমবার)", "1-11": "ঘ/১ (বৃহস্পতিবার)",
+            "1-15": "ঘ/২ (সোমবার)", "1-18": "ক/১ (বৃহস্পতিবার)", "1-22": "ক/২ (সোমবার)", "1-25": "খ/১ (বৃহস্পতিবার)",
+            // মার্চ (2)
+            "2-1": "খ/২ (সোমবার)", "2-4": "গ/১ (বৃহস্পতিবার)", "2-13": "গ/২ (সোমবার)", "2-15": "ঘ/১ (বৃহস্পতিবার)",
+            "2-18": "ঘ/২ (সোমবার)", "2-22": "ক/১ (বৃহস্পতিবার)", "2-25": "ক/২ (সোমবার)", "2-29": "খ/১ (বৃহস্পতিবার)",
+            // এপ্রিল (3)
+            "3-1": "খ/২ (সোমবার)", "3-5": "গ/১ (বৃহস্পতিবার)", "3-10": "গ/২ (শনিবার)", "3-12": "ঘ/১ (বৃহস্পতিবার)",
+            "3-15": "ঘ/২ (সোমবার)", "3-19": "ক/১ (বৃহস্পতিবার)", "3-22": "ক/২ (সোমবার)", "3-26": "খ/১ (বৃহস্পতিবার)",
+            // মে (4)
+            "4-3": "খ/২ (সোমবার)", "4-6": "গ/১ (বৃহস্পতিবার)", "4-10": "গ/২ (শনিবার)", "4-11": "ঘ/১ (মঙ্গলবার)",
+            "4-13": "ঘ/২ (সোমবার)", "4-24": "ক/১ (শনিবার)", "4-27": "ক/২ (সোমবার)", "4-31": "খ/১ (বৃহস্পতিবার)",
+            // জুন (5)
+            "5-3": "খ/২ (সোমবার)", "5-7": "গ/১ (বৃহস্পতিবার)", "5-10": "গ/২ (সোমবার)", "5-14": "ঘ/১ (বৃহস্পতিবার)",
+            "5-17": "ঘ/২ (সোমবার)", "5-21": "ক/১ (বৃহস্পতিবার)", "5-24": "ক/২ (সোমবার)", "5-28": "খ/১ (বৃহস্পতিবার)",
+            // জুলাই (6)
+            "6-1": "খ/২ (সোমবার)", "6-5": "গ/১ (বৃহস্পতিবার)", "6-8": "গ/২ (সোমবার)", "6-12": "ঘ/১ (বৃহস্পতিবার)",
+            "6-15": "ঘ/২ (সোমবার)", "6-19": "ক/১ (বৃহস্পতিবার)", "6-22": "ক/২ (সোমবার)", "6-26": "খ/১ (বৃহস্পতিবার)",
+            // আগস্ট (7)
+            "7-2": "খ/২ (সোমবার)", "7-9": "গ/১ (বৃহস্পতিবার)", "7-12": "গ/২ (সোমবার)", "7-16": "ঘ/১ (বৃহস্পতিবার)",
+            "7-19": "ঘ/২ (সোমবার)", "7-23": "ক/১ (বৃহস্পতিবার)", "7-26": "ক/২ (সোমবার)", "7-30": "খ/১ (বৃহস্পতিবার)",
+            // সেপ্টেম্বর (8)
+            "8-2": "খ/২ (সোমবার)", "8-6": "গ/১ (বৃহস্পতিবার)", "8-9": "গ/২ (সোমবার)", "8-13": "ঘ/১ (বৃহস্পতিবার)",
+            "8-16": "ঘ/২ (সোমবার)", "8-20": "ক/১ (বৃহস্পতিবার)", "8-23": "ক/২ (সোমবার)", "8-27": "খ/১ (বৃহস্পতিবার)",
+            // অক্টোবর (9)
+            "9-4": "খ/২ (সোমবার)", "9-7": "গ/১ (বৃহস্পতিবার)", "9-11": "গ/২ (সোমবার)", "9-14": "ঘ/১ (বৃহস্পতিবার)",
+            "9-18": "ঘ/২ (সোমবার)", "9-21": "ক/১ (বৃহস্পতিবার)", "9-25": "ক/২ (সোমবার)", "9-28": "খ/১ (বৃহস্পতিবার)",
+            // নভেম্বর (10)
+            "10-1": "খ/২ (সোমবার)", "10-4": "গ/১ (বৃহস্পতিবার)", "10-8": "গ/২ (সোমবার)", "10-11": "ঘ/১ (বৃহস্পতিবার)",
+            "10-15": "ঘ/২ (সোমবার)", "10-18": "ক/১ (বৃহস্পতিবার)", "10-22": "ক/২ (সোমবার)", "10-25": "খ/১ (বৃহস্পতিবার)",
+            // ডিসেম্বর (11)
+            "11-2": "খ/২ (সোমবার)", "11-6": "গ/১ (বৃহস্পতিবার)", "11-9": "গ/২ (সোমবার)", "11-13": "ঘ/১ (বৃহস্পতিবার)",
+            "11-20": "ঘ/২ (সোমবার)", "11-23": "ক/১ (বৃহস্পতিবার)", "11-27": "ক/২ (সোমবার)", "11-30": "খ/১ (বৃহস্পতিবার)"
+        };
+
+        const monthsView = document.getElementById('monthsView');
+        const calendarView = document.getElementById('calendarView');
+        const daysGrid = document.getElementById('daysGrid');
+
+        function renderMonthsList() {
+            monthsView.innerHTML = '';
+            monthsData.forEach((m, index) => {
+                const card = document.createElement('div');
+                card.className = 'month-card';
+                card.innerHTML = `
+                    <h2>${m.name}</h2>
+                    <div class="sub">${m.sub}</div>
+                `;
+                card.onclick = () => openMonth(index);
+                monthsView.appendChild(card);
+            });
+        }
+
+        function openMonth(monthIndex) {
+            const m = monthsData[monthIndex];
+            document.getElementById('calMonthName').innerText = `${m.name} ২০২৭`;
+            document.getElementById('calSubName').innerText = m.sub;
+
+            daysGrid.innerHTML = '';
+            const firstColOffset = (m.startDay + 2) % 7;
+
+            for (let i = 0; i < firstColOffset; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'day-cell empty';
+                daysGrid.appendChild(empty);
+            }
+
+            for (let day = 1; day <= m.days; day++) {
+                const cell = document.createElement('div');
+                cell.className = 'day-cell';
+                cell.innerText = toBn(day);
+
+                const colIndex = (firstColOffset + day - 1) % 7;
+                const isFriday = colIndex === 0;
+                const key = `${monthIndex}-${day}`;
+                const holiday = holidays[key];
+                const epi = epiSchedule[key];
+
+                if (holiday) {
+                    cell.classList.add('holiday');
+                    cell.onclick = () => showModal(`${toBn(day)} ${m.name} ২০২৭`, holiday.title, holiday.type, false);
+                } else if (epi) {
+                    cell.classList.add('epi');
+                    cell.onclick = () => showModal(`${toBn(day)} ${m.name} ২০২৭`, `ইপিআই (EPI) সাইট: ${epi}`, "ইপিআই টিকাদান", true);
+                } else if (isFriday) {
+                    cell.classList.add('friday-only');
+                    cell.onclick = () => showModal(`${toBn(day)} ${m.name} ২০২৭`, "সাপ্তাহিক ছুটি (শুক্রবার)", "সাপ্তাহিক ছুটি", false);
+                }
+
+                daysGrid.appendChild(cell);
+            }
+
+            monthsView.style.display = 'none';
+            calendarView.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showMonths() {
+            calendarView.style.display = 'none';
+            monthsView.style.display = 'grid';
+        }
+
+        function showModal(dateStr, title, type, isEpi) {
+            const modalCard = document.getElementById('modalCard');
+            const modalDate = document.getElementById('modalDate');
+            const modalType = document.getElementById('modalType');
+
+            modalDate.innerText = dateStr;
+            document.getElementById('modalTitle').innerText = title;
+            modalType.innerText = type;
+
+            if (isEpi) {
+                modalCard.style.borderTopColor = '#000080';
+                modalDate.style.color = '#000080';
+                modalType.className = 'badge epi-badge';
+            } else {
+                modalCard.style.borderTopColor = '#dc2626';
+                modalDate.style.color = '#dc2626';
+                modalType.className = 'badge';
+            }
+
+            document.getElementById('holidayModal').style.display = 'flex';
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'holidayModal') {
+                document.getElementById('holidayModal').style.display = 'none';
+            }
+        }
+
+        renderMonthsList();
+    </script>
+</body>
+</html>
