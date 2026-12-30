@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>সরকারি ছুটির তালিকা ও ইপিআই শিডিউলসহ বর্ষপঞ্জি-২০২৭</title>
+    <title>সরকারি ছুটির তালিকা, ইপিআই ও সভা শিডিউল-২০২৭</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
 
@@ -31,13 +31,13 @@
         }
 
         header h1 {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 700;
             margin-bottom: 4px;
         }
 
         header p {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             opacity: 0.95;
         }
 
@@ -167,7 +167,6 @@
             color: white;
             cursor: pointer;
             box-shadow: 0 2px 4px rgba(220, 38, 38, 0.4);
-            transition: transform 0.15s;
         }
 
         .day-cell.friday-only {
@@ -182,27 +181,45 @@
             color: white;
             cursor: pointer;
             box-shadow: 0 2px 4px rgba(0, 0, 128, 0.35);
-            transition: transform 0.15s;
         }
 
-        .day-cell.holiday:active, .day-cell.epi:active {
+        .day-cell.meeting {
+            background-color: #15803d; /* সবুজ */
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(21, 128, 61, 0.35);
+        }
+
+        .day-cell.both {
+            background-color: #ec4899; /* গোলাপী */
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(236, 72, 153, 0.45);
+        }
+
+        .day-cell.holiday:active,
+        .day-cell.epi:active,
+        .day-cell.meeting:active,
+        .day-cell.both:active {
             transform: scale(0.92);
         }
 
         .legend {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
             margin-top: 15px;
-            flex-wrap: wrap;
             font-size: 0.82rem;
             color: #374151;
+            background: #f9fafb;
+            padding: 10px;
+            border-radius: 8px;
         }
 
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
 
         .dot {
@@ -210,16 +227,19 @@
             height: 12px;
             border-radius: 50%;
             display: inline-block;
+            flex-shrink: 0;
         }
 
         .dot.red { background: #dc2626; }
         .dot.navy { background: #000080; }
+        .dot.green { background: #15803d; }
+        .dot.pink { background: #ec4899; }
 
         .hint-text {
             text-align: center;
             font-size: 0.8rem;
             color: #6b7280;
-            margin-top: 8px;
+            margin-top: 10px;
         }
 
         /* Modal */
@@ -247,40 +267,39 @@
 
         .modal-content h3 {
             color: #dc2626;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             font-size: 1.2rem;
         }
 
-        .modal-content p {
-            font-size: 1rem;
-            color: #374151;
-            margin-bottom: 6px;
+        .modal-body p {
+            font-size: 0.98rem;
+            color: #1f2937;
+            margin-bottom: 8px;
+            line-height: 1.5;
         }
 
-        .badge {
-            display: inline-block;
-            background: #fee2e2;
-            color: #b91c1c;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin: 8px 0 15px;
+        .info-box {
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            text-align: left;
+            border-left: 4px solid #374151;
         }
 
-        .badge.epi-badge {
-            background: #e0e7ff;
-            color: #000080;
-        }
+        .info-box.epi-box { border-left-color: #000080; background: #eff6ff; }
+        .info-box.meeting-box { border-left-color: #15803d; background: #f0fdf4; }
+        .info-box.holiday-box { border-left-color: #dc2626; background: #fef2f2; }
 
         .close-btn {
             background: #374151;
             color: white;
             border: none;
-            padding: 8px 20px;
+            padding: 8px 22px;
             border-radius: 6px;
             cursor: pointer;
             font-size: 0.95rem;
+            margin-top: 5px;
         }
 
         /* Footer */
@@ -319,8 +338,8 @@
 <body>
 
     <header>
-        <h1>সরকারি ছুটির তালিকা ও ইপিআই শিডিউল-২০২৭</h1>
-        <p>১৪৩৩-৩৪ বঙ্গাব্দ | ১৪৪৮-৪৯ হিজরি | শ্যামনগর, সাতক্ষীরা</p>
+        <h1>সরকারি ছুটির তালিকা ও বর্ষপঞ্জি-২০২৭</h1>
+        <p>ইপিআই ও সভা শিডিউলসহ | শ্যামনগর, সাতক্ষীরা</p>
     </header>
 
     <div class="container">
@@ -349,8 +368,10 @@
             <div class="legend">
                 <div class="legend-item"><span class="dot red"></span> সরকারি ও সাপ্তাহিক ছুটি</div>
                 <div class="legend-item"><span class="dot navy"></span> ইপিআই (EPI) টিকাদান</div>
+                <div class="legend-item"><span class="dot green"></span> মাসিক ও পাক্ষিক সভা</div>
+                <div class="legend-item"><span class="dot pink"></span> সভা + ইপিআই (উভয়ই)</div>
             </div>
-            <p class="hint-text">* রঙিন বৃত্তে ক্লিক করলে বিস্তারিত দেখা যাবে।</p>
+            <p class="hint-text">* যেকোনো রঙিন বৃত্তে ক্লিক করলে বিস্তারিত দেখা যাবে।</p>
         </div>
     </div>
 
@@ -358,9 +379,7 @@
     <div id="holidayModal" class="modal" onclick="closeModal(event)">
         <div id="modalCard" class="modal-content" onclick="event.stopPropagation()">
             <h3 id="modalDate"></h3>
-            <p id="modalTitle" style="font-weight: 700;"></p>
-            <div id="modalType" class="badge"></div>
-            <br>
+            <div id="modalBody" class="modal-body"></div>
             <button class="close-btn" onclick="document.getElementById('holidayModal').style.display='none'">বন্ধ করুন</button>
         </div>
     </div>
@@ -402,7 +421,7 @@
             "2-11": { title: "ঈদ-উল-ফিতর (পরবর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
             "2-12": { title: "ঈদ-উল-ফিতর (পরবর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
             "2-26": { title: "স্বাধীনতা ও জাতীয় দিবস", type: "সাধারণ ছুটি" },
-            "3-13": { title: "চৈত্র সংক্রান্তি (শুধু রাঙ্গামাটি, খাগড়াছড়ি ও বান্দরবান জেলার জন্য প্রযোজ্য)", type: "আঞ্চলিক / সাধারণ ছুটি" },
+            "3-13": { title: "চৈত্র সংক্রান্তি (রাঙ্গামাটি, খাগড়াছড়ি ও বান্দরবান জেলা)", type: "আঞ্চলিক / সাধারণ ছুটি" },
             "3-14": { title: "বাংলা নববর্ষ (পহেলা বৈশাখ)", type: "সাধারণ ছুটি" },
             "4-1":  { title: "মে দিবস", type: "সাধারণ ছুটি" },
             "4-15": { title: "ঈদ-উল-আযহা (পূর্ববর্তী ছুটি)", type: "নির্বাহী আদেশে সরকারি ছুটি" },
@@ -422,44 +441,84 @@
             "11-25": { title: "যীশু খ্রিস্টের জন্মদিন (বড়দিন)", type: "সাধারণ ছুটি" }
         };
 
-        // ২০২৭ সালের ইপিআই (EPI) টিকাদান শিডিউল (ছবি থেকে সংগৃহীত)
+        // ২০২৭ সালের ইপিআই (EPI) টিকাদান শিডিউল
         const epiSchedule = {
-            // জানুয়ারি (0)
             "0-4": "খ/২ (সোমবার)", "0-7": "গ/১ (বৃহস্পতিবার)", "0-11": "গ/২ (সোমবার)", "0-14": "ঘ/১ (বৃহস্পতিবার)",
             "0-18": "ঘ/২ (সোমবার)", "0-21": "ক/১ (বৃহস্পতিবার)", "0-25": "ক/২ (সোমবার)", "0-28": "খ/১ (বৃহস্পতিবার)",
-            // ফেব্রুয়ারি (1)
             "1-1": "খ/২ (সোমবার)", "1-4": "গ/১ (বৃহস্পতিবার)", "1-8": "গ/২ (সোমবার)", "1-11": "ঘ/১ (বৃহস্পতিবার)",
             "1-15": "ঘ/২ (সোমবার)", "1-18": "ক/১ (বৃহস্পতিবার)", "1-22": "ক/২ (সোমবার)", "1-25": "খ/১ (বৃহস্পতিবার)",
-            // মার্চ (2)
             "2-1": "খ/২ (সোমবার)", "2-4": "গ/১ (বৃহস্পতিবার)", "2-13": "গ/২ (সোমবার)", "2-15": "ঘ/১ (বৃহস্পতিবার)",
             "2-18": "ঘ/২ (সোমবার)", "2-22": "ক/১ (বৃহস্পতিবার)", "2-25": "ক/২ (সোমবার)", "2-29": "খ/১ (বৃহস্পতিবার)",
-            // এপ্রিল (3)
             "3-1": "খ/২ (সোমবার)", "3-5": "গ/১ (বৃহস্পতিবার)", "3-10": "গ/২ (শনিবার)", "3-12": "ঘ/১ (বৃহস্পতিবার)",
             "3-15": "ঘ/২ (সোমবার)", "3-19": "ক/১ (বৃহস্পতিবার)", "3-22": "ক/২ (সোমবার)", "3-26": "খ/১ (বৃহস্পতিবার)",
-            // মে (4)
             "4-3": "খ/২ (সোমবার)", "4-6": "গ/১ (বৃহস্পতিবার)", "4-10": "গ/২ (শনিবার)", "4-11": "ঘ/১ (মঙ্গলবার)",
             "4-13": "ঘ/২ (সোমবার)", "4-24": "ক/১ (শনিবার)", "4-27": "ক/২ (সোমবার)", "4-31": "খ/১ (বৃহস্পতিবার)",
-            // জুন (5)
             "5-3": "খ/২ (সোমবার)", "5-7": "গ/১ (বৃহস্পতিবার)", "5-10": "গ/২ (সোমবার)", "5-14": "ঘ/১ (বৃহস্পতিবার)",
             "5-17": "ঘ/২ (সোমবার)", "5-21": "ক/১ (বৃহস্পতিবার)", "5-24": "ক/২ (সোমবার)", "5-28": "খ/১ (বৃহস্পতিবার)",
-            // জুলাই (6)
             "6-1": "খ/২ (সোমবার)", "6-5": "গ/১ (বৃহস্পতিবার)", "6-8": "গ/২ (সোমবার)", "6-12": "ঘ/১ (বৃহস্পতিবার)",
             "6-15": "ঘ/২ (সোমবার)", "6-19": "ক/১ (বৃহস্পতিবার)", "6-22": "ক/২ (সোমবার)", "6-26": "খ/১ (বৃহস্পতিবার)",
-            // আগস্ট (7)
             "7-2": "খ/২ (সোমবার)", "7-9": "গ/১ (বৃহস্পতিবার)", "7-12": "গ/২ (সোমবার)", "7-16": "ঘ/১ (বৃহস্পতিবার)",
             "7-19": "ঘ/২ (সোমবার)", "7-23": "ক/১ (বৃহস্পতিবার)", "7-26": "ক/২ (সোমবার)", "7-30": "খ/১ (বৃহস্পতিবার)",
-            // সেপ্টেম্বর (8)
             "8-2": "খ/২ (সোমবার)", "8-6": "গ/১ (বৃহস্পতিবার)", "8-9": "গ/২ (সোমবার)", "8-13": "ঘ/১ (বৃহস্পতিবার)",
             "8-16": "ঘ/২ (সোমবার)", "8-20": "ক/১ (বৃহস্পতিবার)", "8-23": "ক/২ (সোমবার)", "8-27": "খ/১ (বৃহস্পতিবার)",
-            // অক্টোবর (9)
             "9-4": "খ/২ (সোমবার)", "9-7": "গ/১ (বৃহস্পতিবার)", "9-11": "গ/২ (সোমবার)", "9-14": "ঘ/১ (বৃহস্পতিবার)",
             "9-18": "ঘ/২ (সোমবার)", "9-21": "ক/১ (বৃহস্পতিবার)", "9-25": "ক/২ (সোমবার)", "9-28": "খ/১ (বৃহস্পতিবার)",
-            // নভেম্বর (10)
             "10-1": "খ/২ (সোমবার)", "10-4": "গ/১ (বৃহস্পতিবার)", "10-8": "গ/২ (সোমবার)", "10-11": "ঘ/১ (বৃহস্পতিবার)",
             "10-15": "ঘ/২ (সোমবার)", "10-18": "ক/১ (বৃহস্পতিবার)", "10-22": "ক/২ (সোমবার)", "10-25": "খ/১ (বৃহস্পতিবার)",
-            // ডিসেম্বর (11)
             "11-2": "খ/২ (সোমবার)", "11-6": "গ/১ (বৃহস্পতিবার)", "11-9": "গ/২ (সোমবার)", "11-13": "ঘ/১ (বৃহস্পতিবার)",
             "11-20": "ঘ/২ (সোমবার)", "11-23": "ক/১ (বৃহস্পতিবার)", "11-27": "ক/২ (সোমবার)", "11-30": "খ/১ (বৃহস্পতিবার)"
+        };
+
+        // ২০২৭ সালের সভার তালিকা (ছবি থেকে সংগৃহীত)
+        const meetings = {
+            // জানুয়ারি (0)
+            "0-14": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "0-24": { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "0-31": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // ফেব্রুয়ারি (1)
+            "1-9":  { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "1-17": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "1-28": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // মার্চ (2)
+            "2-17": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "2-23": { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "2-31": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // এপ্রিল (3)
+            "3-15": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "3-22": { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "3-29": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // মে (4)
+            "4-11": { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "4-13": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "4-31": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // জুন (5)
+            "5-8":  { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "5-17": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "5-30": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // জুলাই (6)
+            "6-13": { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "6-17": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "6-31": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // আগস্ট (7)
+            "7-10": { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "7-14": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "7-31": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // সেপ্টেম্বর (8)
+            "8-14": { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "8-17": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "8-30": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // অক্টোবর (9)
+            "9-12": { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "9-24": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "9-31": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // নভেম্বর (10)
+            "10-9":  { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "10-17": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "10-30": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            // ডিসেম্বর (11)
+            "11-14": { title: "মাসিক সমন্বয় সভা", place: "উপজেলা পরিবার পরিকল্পনা কার্যালয়" },
+            "11-15": { title: "প্রথম পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" },
+            "11-30": { title: "দ্বিতীয় পাক্ষিক সভা", place: "ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" }
         };
 
         const monthsView = document.getElementById('monthsView');
@@ -504,16 +563,25 @@
                 const key = `${monthIndex}-${day}`;
                 const holiday = holidays[key];
                 const epi = epiSchedule[key];
+                const meeting = meetings[key];
 
-                if (holiday) {
+                if (meeting && epi) {
+                    cell.classList.add('both');
+                    cell.onclick = () => showDetails(`${toBn(day)} ${m.name} ২০২৭`, { holiday, epi, meeting }, '#ec4899');
+                } else if (holiday) {
                     cell.classList.add('holiday');
-                    cell.onclick = () => showModal(`${toBn(day)} ${m.name} ২০২৭`, holiday.title, holiday.type, false);
+                    cell.onclick = () => showDetails(`${toBn(day)} ${m.name} ২০২৭`, { holiday, epi, meeting }, '#dc2626');
+                } else if (meeting) {
+                    cell.classList.add('meeting');
+                    cell.onclick = () => showDetails(`${toBn(day)} ${m.name} ২০২৭`, { holiday, epi, meeting }, '#15803d');
                 } else if (epi) {
                     cell.classList.add('epi');
-                    cell.onclick = () => showModal(`${toBn(day)} ${m.name} ২০২৭`, `ইপিআই (EPI) সাইট: ${epi}`, "ইপিআই টিকাদান", true);
+                    cell.onclick = () => showDetails(`${toBn(day)} ${m.name} ২০২৭`, { holiday, epi, meeting }, '#000080');
                 } else if (isFriday) {
                     cell.classList.add('friday-only');
-                    cell.onclick = () => showModal(`${toBn(day)} ${m.name} ২০২৭`, "সাপ্তাহিক ছুটি (শুক্রবার)", "সাপ্তাহিক ছুটি", false);
+                    cell.onclick = () => showDetails(`${toBn(day)} ${m.name} ২০২৭`, {
+                        holiday: { title: "সাপ্তাহিক ছুটি (শুক্রবার)", type: "সাপ্তাহিক ছুটি" }
+                    }, '#dc2626');
                 }
 
                 daysGrid.appendChild(cell);
@@ -529,25 +597,39 @@
             monthsView.style.display = 'grid';
         }
 
-        function showModal(dateStr, title, type, isEpi) {
+        function showDetails(dateStr, info, color) {
             const modalCard = document.getElementById('modalCard');
             const modalDate = document.getElementById('modalDate');
-            const modalType = document.getElementById('modalType');
+            const modalBody = document.getElementById('modalBody');
 
+            modalCard.style.borderTopColor = color;
+            modalDate.style.color = color;
             modalDate.innerText = dateStr;
-            document.getElementById('modalTitle').innerText = title;
-            modalType.innerText = type;
 
-            if (isEpi) {
-                modalCard.style.borderTopColor = '#000080';
-                modalDate.style.color = '#000080';
-                modalType.className = 'badge epi-badge';
-            } else {
-                modalCard.style.borderTopColor = '#dc2626';
-                modalDate.style.color = '#dc2626';
-                modalType.className = 'badge';
+            let html = '';
+
+            if (info.holiday) {
+                html += `<div class="info-box holiday-box">
+                    <p><strong>${info.holiday.title}</strong></p>
+                    <p style="font-size:0.85rem; color:#b91c1c;">${info.holiday.type}</p>
+                </div>`;
             }
 
+            if (info.meeting) {
+                html += `<div class="info-box meeting-box">
+                    <p><strong>${info.meeting.title}</strong></p>
+                    <p style="font-size:0.85rem; color:#15803d;">স্থান: ${info.meeting.place}</p>
+                </div>`;
+            }
+
+            if (info.epi) {
+                html += `<div class="info-box epi-box">
+                    <p><strong>ইপিআই (EPI) টিকাদান</strong></p>
+                    <p style="font-size:0.85rem; color:#000080;">সাইট: ${info.epi}</p>
+                </div>`;
+            }
+
+            modalBody.innerHTML = html;
             document.getElementById('holidayModal').style.display = 'flex';
         }
 
